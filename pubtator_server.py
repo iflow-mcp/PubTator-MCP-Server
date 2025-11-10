@@ -119,7 +119,11 @@ async def batch_export_from_search(query: str, format: str = "biocjson", max_pag
         logging.error(f"An error occurred during batch export: {str(e)}")
         return [{"error": f"An error occurred during batch export: {str(e)}"}]
 
-if __name__ == "__main__":
+def main():
+    """Main entry point for the PubTator MCP server."""
     logging.info("Starting PubTator MCP server")
     # Initialize and run the server
     mcp.run(transport='stdio')
+
+if __name__ == "__main__":
+    main()
